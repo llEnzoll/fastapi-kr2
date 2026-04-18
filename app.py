@@ -21,7 +21,7 @@ USERS_DB = {
     "bob": {"password": "bob123", "user_id": "660e8400-e29b-41d4-a716-446655440001"}
 }
 
-# ==================== ЗАДАНИЕ 3.1 ====================
+#  ЗАДАНИЕ 3.1 
 class UserCreate(BaseModel):
     name: str = Field(..., min_length=1, max_length=50)
     age: Optional[int] = Field(None, ge=0, le=150)
@@ -38,7 +38,7 @@ class UserCreate(BaseModel):
 async def create_user(user: UserCreate):
     return user
 
-# ==================== ЗАДАНИЕ 3.2 ====================
+#  ЗАДАНИЕ 3.2 
 sample_products = [
     {"product_id": 123, "name": "Smartphone", "category": "Electronics", "price": 599.99},
     {"product_id": 456, "name": "Phone Case", "category": "Accessories", "price": 19.99},
@@ -68,7 +68,7 @@ async def search_products(keyword: str, category: Optional[str] = None, limit: i
     
     return results[:limit]
 
-# ==================== ЗАДАНИЕ 5.4 ====================
+#  ЗАДАНИЕ 5.4 
 @app.get("/headers")
 async def get_headers(request: Request):
     user_agent = request.headers.get("user-agent")
@@ -85,7 +85,7 @@ async def get_headers(request: Request):
         "Accept-Language": accept_language
     }
 
-# ==================== ЗАДАНИЕ 5.5 ====================
+#  ЗАДАНИЕ 5.5 
 class CommonHeaders(BaseModel):
     user_agent: str = Field(..., alias="User-Agent")
     accept_language: str = Field(..., alias="Accept-Language")
@@ -114,7 +114,6 @@ async def get_info(headers: CommonHeaders = Depends(), response: Response = None
         }
     }
 
-# Блок для запуска (ВАЖНО!)
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="127.0.0.1", port=8000)
